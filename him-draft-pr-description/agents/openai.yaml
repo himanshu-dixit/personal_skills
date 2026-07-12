@@ -1,0 +1,4 @@
+interface:
+  display_name: "Draft PR Description"
+  short_description: "Write detailed, reviewer-ready PR descriptions"
+  default_prompt: "Use $him_draft-pr-description to write a concise PR description from my current branch."
