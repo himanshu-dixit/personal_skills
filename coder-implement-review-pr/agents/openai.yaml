@@ -1,0 +1,6 @@
+interface:
+  display_name: "Coder Implement Review Pr"
+  short_description: "Turn a rough software goal into an approved plan, grill the design, split significant..."
+  default_prompt: "Use $coder-implement-review-pr."
+policy:
+  allow_implicit_invocation: false

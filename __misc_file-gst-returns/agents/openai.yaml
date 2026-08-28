@@ -1,0 +1,6 @@
+interface:
+  display_name: "Misc File Gst Returns"
+  short_description: "Validate source documents and prepare or file Indian GST returns through the GST..."
+  default_prompt: "Use $misc_file-gst-returns."
+policy:
+  allow_implicit_invocation: false

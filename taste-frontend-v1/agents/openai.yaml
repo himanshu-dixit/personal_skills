@@ -1,0 +1,6 @@
+interface:
+  display_name: "Taste Frontend V1"
+  short_description: "The original v1 taste-skill, preserved for projects depending on its exact behavior...."
+  default_prompt: "Use $taste-frontend-v1."
+policy:
+  allow_implicit_invocation: false

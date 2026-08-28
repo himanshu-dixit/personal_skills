@@ -1,0 +1,6 @@
+interface:
+  display_name: "Designer Redesign"
+  short_description: "Upgrades existing websites and apps to premium quality. Audits current design,..."
+  default_prompt: "Use $designer-redesign."
+policy:
+  allow_implicit_invocation: false

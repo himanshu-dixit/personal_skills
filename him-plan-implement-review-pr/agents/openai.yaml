@@ -1,4 +1,0 @@
-interface:
-  display_name: "Plan Implement Review PR"
-  short_description: "Plan, delegate, simplify, review, and publish"
-  default_prompt: "Use $him_plan-implement-review-pr to turn this goal into an approved plan, delegated implementation, simplification pass, adversarial review, and PR."

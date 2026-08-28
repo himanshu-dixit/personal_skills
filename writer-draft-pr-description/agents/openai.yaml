@@ -1,0 +1,6 @@
+interface:
+  display_name: "Writer Draft Pr Description"
+  short_description: "Draft or revise engineer-written pull request titles and reviewer-ready descriptions..."
+  default_prompt: "Use $writer-draft-pr-description."
+policy:
+  allow_implicit_invocation: true

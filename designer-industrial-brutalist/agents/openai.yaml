@@ -1,0 +1,6 @@
+interface:
+  display_name: "Designer Industrial Brutalist"
+  short_description: "Raw mechanical interfaces fusing Swiss typographic print with military terminal..."
+  default_prompt: "Use $designer-industrial-brutalist."
+policy:
+  allow_implicit_invocation: false

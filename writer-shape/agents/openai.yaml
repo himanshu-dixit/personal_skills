@@ -1,0 +1,6 @@
+interface:
+  display_name: "Writer Shape"
+  short_description: "Writing, exploit: shape raw material into an article, paragraph by paragraph."
+  default_prompt: "Use $writer-shape."
+policy:
+  allow_implicit_invocation: true

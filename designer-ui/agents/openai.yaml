@@ -1,0 +1,6 @@
+interface:
+  display_name: "Designer Ui"
+  short_description: "Design engineering principles for making interfaces feel polished. Use when building..."
+  default_prompt: "Use $designer-ui."
+policy:
+  allow_implicit_invocation: false

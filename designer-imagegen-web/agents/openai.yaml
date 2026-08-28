@@ -1,0 +1,6 @@
+interface:
+  display_name: "Designer Imagegen Web"
+  short_description: "Elite frontend image-direction skill for generating premium, conversion-aware website..."
+  default_prompt: "Use $designer-imagegen-web."
+policy:
+  allow_implicit_invocation: false

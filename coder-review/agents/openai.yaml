@@ -1,0 +1,6 @@
+interface:
+  display_name: "Coder Review"
+  short_description: "Read-only, evidence-driven code review with skeptical subagents"
+  default_prompt: "Use $coder-review to review this change."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Misc Screenshot"
+  short_description: "Use when the user explicitly asks for a desktop or system screenshot (full screen,..."
+  default_prompt: "Use $misc_screenshot."
+policy:
+  allow_implicit_invocation: true

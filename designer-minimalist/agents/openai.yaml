@@ -1,0 +1,6 @@
+interface:
+  display_name: "Designer Minimalist"
+  short_description: "Clean editorial-style interfaces. Warm monochrome palette, typographic contrast, flat..."
+  default_prompt: "Use $designer-minimalist."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Designer Colors"
+  short_description: "OKLCH color space for web projects. Convert hex/rgb/hsl to oklch, generate palettes,..."
+  default_prompt: "Use $designer-colors."
+policy:
+  allow_implicit_invocation: false

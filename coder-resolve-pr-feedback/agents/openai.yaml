@@ -1,0 +1,6 @@
+interface:
+  display_name: "Coder Resolve Pr Feedback"
+  short_description: "Resolve PR review feedback on GitHub. Evaluate threads, fix approved items, reply, and..."
+  default_prompt: "Use $coder-resolve-pr-feedback."
+policy:
+  allow_implicit_invocation: false

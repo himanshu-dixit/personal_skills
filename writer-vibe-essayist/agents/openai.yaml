@@ -1,0 +1,6 @@
+interface:
+  display_name: "Writer Vibe Essayist"
+  short_description: "Rewrite and draft natural essays, Slack messages, and emails with sharp hooks, human..."
+  default_prompt: "Use $writer-vibe-essayist."
+policy:
+  allow_implicit_invocation: true

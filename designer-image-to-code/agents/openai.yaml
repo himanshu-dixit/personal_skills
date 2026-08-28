@@ -1,0 +1,6 @@
+interface:
+  display_name: "Designer Image To Code"
+  short_description: "Elite website image-to-code skill for Codex. For visually important web tasks, it must..."
+  default_prompt: "Use $designer-image-to-code."
+policy:
+  allow_implicit_invocation: false

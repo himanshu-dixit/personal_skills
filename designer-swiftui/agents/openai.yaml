@@ -1,0 +1,6 @@
+interface:
+  display_name: "Designer Swiftui"
+  short_description: "Design principles for building polished, native-feeling SwiftUI apps and widgets. Use..."
+  default_prompt: "Use $designer-swiftui."
+policy:
+  allow_implicit_invocation: false

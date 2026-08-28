@@ -1,0 +1,6 @@
+interface:
+  display_name: "Designer Relay Glossy Icon"
+  short_description: "Generate premium engineered satin-gloss infrastructure icons in Relay's cobalt,..."
+  default_prompt: "Use $designer-relay-glossy-icon."
+policy:
+  allow_implicit_invocation: true

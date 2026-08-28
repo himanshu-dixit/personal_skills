@@ -1,0 +1,6 @@
+interface:
+  display_name: "Designer Relay Watercolor Icon"
+  short_description: "Generate hand-painted watercolor and gouache infrastructure icons in Relay's..."
+  default_prompt: "Use $designer-relay-watercolor-icon."
+policy:
+  allow_implicit_invocation: true

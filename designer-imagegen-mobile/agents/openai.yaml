@@ -1,0 +1,6 @@
+interface:
+  display_name: "Designer Imagegen Mobile"
+  short_description: "Elite mobile app image-generation skill for creating premium, app-native screen..."
+  default_prompt: "Use $designer-imagegen-mobile."
+policy:
+  allow_implicit_invocation: false

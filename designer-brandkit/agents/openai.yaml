@@ -1,0 +1,6 @@
+interface:
+  display_name: "Designer Brandkit"
+  short_description: "Premium brand-kit image generation skill for creating high-end brand-guidelines..."
+  default_prompt: "Use $designer-brandkit."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Designer Macos"
+  short_description: "Design and build native-feeling macOS application UIs. Use this skill whenever the..."
+  default_prompt: "Use $designer-macos."
+policy:
+  allow_implicit_invocation: false

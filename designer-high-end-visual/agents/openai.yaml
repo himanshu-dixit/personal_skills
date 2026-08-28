@@ -1,0 +1,6 @@
+interface:
+  display_name: "Designer High End Visual"
+  short_description: "Teaches the AI to design like a high-end agency. Defines the exact fonts, spacing,..."
+  default_prompt: "Use $designer-high-end-visual."
+policy:
+  allow_implicit_invocation: false

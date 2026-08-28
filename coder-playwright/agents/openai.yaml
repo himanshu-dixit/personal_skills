@@ -1,0 +1,6 @@
+interface:
+  display_name: "Coder Playwright"
+  short_description: "Use when the task requires automating a real browser from the terminal (navigation,..."
+  default_prompt: "Use $coder-playwright."
+policy:
+  allow_implicit_invocation: false

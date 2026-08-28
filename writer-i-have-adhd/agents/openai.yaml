@@ -1,0 +1,6 @@
+interface:
+  display_name: "Writer I Have Adhd"
+  short_description: "Shape output for a reader with ADHD: lead with the next action, number multi-step..."
+  default_prompt: "Use $writer-i-have-adhd."
+policy:
+  allow_implicit_invocation: false

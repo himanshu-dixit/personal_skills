@@ -1,4 +1,0 @@
-interface:
-  display_name: "Adversarial Review"
-  short_description: "Hunt bugs with skeptical multi-agent review"
-  default_prompt: "Use $him_adversarial-review to review my current branch for hidden bugs."

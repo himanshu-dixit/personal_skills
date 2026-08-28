@@ -1,0 +1,6 @@
+interface:
+  display_name: "Coder Playwright Interactive"
+  short_description: "Persistent browser and Electron interaction through `js_repl` for fast iterative UI..."
+  default_prompt: "Use $coder-playwright-interactive."
+policy:
+  allow_implicit_invocation: false

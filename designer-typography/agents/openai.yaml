@@ -1,0 +1,6 @@
+interface:
+  display_name: "Designer Typography"
+  short_description: "Web typography from choosing fonts to spacing, wrapping and accessibility. Use when..."
+  default_prompt: "Use $designer-typography."
+policy:
+  allow_implicit_invocation: false

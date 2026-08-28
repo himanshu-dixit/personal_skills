@@ -1,0 +1,6 @@
+interface:
+  display_name: "Product Manager Prds"
+  short_description: "Help users transform abstract ideas into actionable project specs that align..."
+  default_prompt: "Use $product_manager-prds."
+policy:
+  allow_implicit_invocation: true
