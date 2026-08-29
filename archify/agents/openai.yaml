@@ -1,0 +1,6 @@
+interface:
+  display_name: "Archify"
+  short_description: "Map codebases into validated interactive architecture diagrams"
+  default_prompt: "Use $archify to map this repository's runtime architecture."
+policy:
+  allow_implicit_invocation: true

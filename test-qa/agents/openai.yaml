@@ -1,6 +1,6 @@
 interface:
-  display_name: "Test Qa with evidence"
-  short_description: "Run a deep product QA session on flows and edge cases with the user, then publish an evidence report..."
+  display_name: "Test QA with evidence"
+  short_description: "Automate product flows in a browser, record scenario videos, and publish an interactive QA HTML report by default."
   default_prompt: "Use $test-qa-with-evidence."
 policy:
   allow_implicit_invocation: true

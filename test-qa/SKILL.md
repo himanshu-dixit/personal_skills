@@ -1,238 +1,89 @@
 ---
-name: test-qa-with-evidnace
-description: Run a deep product QA session on flows and edge cases with the user, then publish an interactive HTML checklist of togglable test scenarios. Use when the user asks to QA a feature, walk through a flow, build a test plan, or create a manual QA page before or after a PR.
+name: test-qa-with-evidence
+description: Validate a product flow in the real UI and publish an evidence-backed QA report.
 ---
 
-# Product QA Canvas
+# Focused QA
 
-Deep QA with the user first. HTML checklist second.
+Test the smallest useful real flow: one primary scenario and up to two necessary related checks. Expand only when the user asks for deep, regression, release, plan, or checklist QA.
 
-Do not skip straight to the page. The interview is the product work. The HTML is the durable artifact.
+## Run
 
-## Phase 1 — Scope the QA
+1. Use the **in-app Browser** for real UI navigation, assertions, and report review. It may already have the required session.
+2. Use terminal Playwright when video recording is needed. Try the project-provided runner first; do not install a browser runtime solely to obtain video. If recording cannot run, capture native-resolution screenshots and state the concrete blocker.
+3. Record each executed scenario before its first action when the recorder is available. Capture a native-resolution poster screenshot at the assertion; do not upscale or substitute generated imagery.
+4. Set `Pass`, `Fail`, or `Blocked` only from observed behavior. Leave unrun scenarios `Untested`.
 
-Ask until clear:
+For each scenario, capture: entry URL, role/account, actions, observed result, assertion, timestamp, and media filenames.
 
-- What are we testing? (feature, page, API, PR, release)
-- Who is the user and what job are they trying to finish?
-- In scope vs out of scope
-- Environment (local, staging, prod-like)
-- Preconditions (auth, seed data, flags, feature toggles)
-- Source material already available (PR URL, spec, loom, screenshots)
+## OAuth and other external blockers
 
-If the user gives a GitHub PR URL, fetch context in parallel:
+Drive the real flow up to the blocker and record it. Mark it `Blocked`. Then verify the closest independent real local state if one is reachable.
 
-```bash
-gh api repos/{owner}/{repo}/pulls/{number} --jq '{title, body, user: .user.login, base: .base.ref, head: .head.ref}'
-gh api repos/{owner}/{repo}/pulls/{number}/files --paginate --jq '.[] | {filename, status, additions, deletions}'
-```
+Emulate a state through the app's real code path: prefer an existing seed, fixture, story, or test helper; otherwise make a reversible local state change only with authorization, capture the rendered route, then clean it up. Never build a static mock page or inject fake DOM. Emulation is reference material only: label its source condition, keep it out of Results, and never use it as substitute evidence or a test status.
 
-Use that to propose scenarios. Still confirm with the user before writing HTML.
+If real QA cannot run, list the relevant states (for example, connected, not connected, pending, or error) as `Untested` with the concrete blocker. Then emulate only the states that help explain the UI, placing them in **Reference / emulation** with their source condition. Do not publish a report containing only emulations.
 
-## Phase 2 — Deep flow QA (required)
+## Report
 
-Walk the primary flow step by step with the user. One step at a time.
+Always publish `/tmp/qa-{slug}.html`, using this skill's `template.html`, `styles.css`, and `renderer.js`. Serve `/tmp` on `http://127.0.0.1:8432` and inspect that HTTP URL in the in-app Browser before delivery. Deliver the HTTP report URL, not a `file://` path.
 
-For each step capture:
+All report media must be served from that same HTTP server. Use URLs such as `http://127.0.0.1:8432/{filename}` for embedded screenshots and videos; never use web-root-relative media paths that break when the HTML is opened locally.
 
-- step number and action
-- expected UI/state/API response
-- data entered or selected
-- what "done" looks like before moving on
+Use the supplied styling; add only minimal inline CSS for a missing report element. Do not replace the report with a custom mock page.
 
-Ask probing questions:
+The report starts with a **Results** table. Each scenario row has: ID, status, observed result, test surface, and evidence filenames/status. Expected outcomes are not results. Make the scenario ID an anchor to its scenario card: give the card a stable `id="scenario-{id}"` and render the Results ID as `<a href="#scenario-{id}">{id}</a>`. Keep the link in normal browser navigation; do not rely on JavaScript to locate the card.
 
-- What happens if the user stops halfway and comes back?
-- What happens on refresh, back button, duplicate submit, slow network?
-- What permissions or roles change behavior?
-- What empty, max, invalid, or stale data breaks the flow?
-- What notifications, emails, or downstream jobs should fire?
+Each executed or blocked scenario card stays open and includes:
 
-Do not batch ten questions. Ask the next most important gap.
+- Preconditions, steps, expected outcome
+- Embedded `<video controls>` and poster `<img>` when captured
+- **How tested** with the concrete audit trail
 
-## Phase 3 — Edge cases and regressions
+Untested scenarios name the specific blocker and have no substitute media. Put any emulation in a separate **Reference / emulation** section after Results.
 
-Turn gaps into scenarios grouped by:
+Before delivery, verify that each Results row agrees with its card and that every executed/blocked card's embedded media loads.
 
-- **happy path**
-- **alternate path**
-- **validation / errors**
-- **permissions / roles**
-- **state / persistence**
-- **integration / downstream**
-- **regression** (what used to work and must still work)
+## JSON payload
 
-Each scenario must be independently runnable and verifiable.
+Save `/tmp/qa-{slug}-scenarios.json` and inject it into `template.html`'s `qa-scenarios-json` placeholder. Each scenario includes `id`, `title`, `group`, `status`, `observedResult`, `howTested`, and `evidence` (media paths). Serialize with `json.dumps`, escaping `<`, `>`, and `&` before embedding. The Results table and cards must be generated from the same observed payload.
 
-## Phase 4 — Confirm before HTML
+## Build HTML
 
-Present the full scenario list as a numbered table:
+Write `/tmp/qa-{slug}-body.html` with the header, Results table, progress strip (`id="qa-progress"`), filters, scenario cards, and optional Reference / emulation section. Use the existing classes and renderer hooks: `.scenario-card`, `.scenario-hdr`, `.scenario-body`, `.scenario-block`, `data-scenario-id`, `data-status`, and `toggleScenario(this)`.
 
-| # | Group | Scenario | Preconditions | Pass criteria |
-| --- | --- | --- | --- | --- |
+Generate the payload with Python; do not hand-embed JSON in the page:
 
-Stop for explicit user approval or edits. Only then generate the HTML page.
-
-## Phase 5 — Build the HTML page
-
-Reuse the assembly pattern from `coder-pr-review-canvas`. Read [template.html](template.html), [styles.css](styles.css), and [renderer.js](renderer.js) from this skill directory.
-
-### Body HTML structure
-
-Write body content to `/tmp/qa-{slug}-body.html`. Typical layout:
-
-- Header: feature name, scope, environment, date, tester
-- Summary box: what changed and what risk areas matter most
-- Progress strip (`<div id="qa-progress" class="progress-strip"></div>`) — counts filled by JS
-- Filter bar with `onclick="applyFilter('all')"` etc. on `.filter-btn` elements
-- Expand/collapse controls optional: `onclick="expandAll()"` / `onclick="collapseAll()"`
-- Scenario cards — one per scenario, collapsible
-
-**Filter bar pattern:**
-
-```html
-<div class="filter-bar">
-  <button type="button" class="filter-btn active" data-filter="all" onclick="applyFilter('all')">All</button>
-  <button type="button" class="filter-btn" data-filter="not-tested" onclick="applyFilter('not-tested')">Not tested</button>
-  <button type="button" class="filter-btn" data-filter="pass" onclick="applyFilter('pass')">Pass</button>
-  <button type="button" class="filter-btn" data-filter="fail" onclick="applyFilter('fail')">Fail</button>
-  <button type="button" class="filter-btn" data-filter="blocked" onclick="applyFilter('blocked')">Blocked</button>
-</div>
-<div id="qa-progress" class="progress-strip"></div>
-```
-
-**Scenario card pattern:**
-
-```html
-<section class="scenario-card" data-scenario-id="s01" data-group="happy-path">
-  <div class="scenario-hdr" onclick="toggleScenario(this)">
-    <div class="scenario-title-wrap">
-      <span class="scenario-id">S01</span>
-      <span class="scenario-title">Create invoice from approved quote</span>
-      <span class="pill group">happy path</span>
-    </div>
-    <div class="scenario-actions">
-      <label class="status-pill" onclick="event.stopPropagation()">
-        <input type="radio" name="status-s01" value="pass" onchange="setScenarioStatus('s01', this.value)"> Pass
-      </label>
-      <label class="status-pill" onclick="event.stopPropagation()">
-        <input type="radio" name="status-s01" value="fail" onchange="setScenarioStatus('s01', this.value)"> Fail
-      </label>
-      <label class="status-pill" onclick="event.stopPropagation()">
-        <input type="radio" name="status-s01" value="blocked" onchange="setScenarioStatus('s01', this.value)"> Blocked
-      </label>
-      <span class="chev">&#9654;</span>
-    </div>
-  </div>
-  <div class="scenario-body">
-    <div class="scenario-block"><strong>Preconditions</strong><ul><li>Signed in as billing admin</li></ul></div>
-    <div class="scenario-block"><strong>Steps</strong><ol><li>Open quote #1234</li><li>Click Create invoice</li></ol></div>
-    <div class="scenario-block"><strong>Expected</strong><p>Invoice draft opens with line items copied.</p></div>
-    <div class="scenario-block"><strong>Notes</strong><textarea data-notes-for="s01" placeholder="Actual result, bug link, screenshot path..."></textarea></div>
-  </div>
-</section>
-```
-
-Every scenario gets a unique `data-scenario-id`. Default state: collapsed body, status `not-tested`.
-
-### Scenario JSON payload
-
-Save metadata to `/tmp/qa-{slug}-scenarios.json` using Python (never hand-embed JSON in HTML):
-
-```bash
-python3 <<'PY'
+```python
 import json
 from pathlib import Path
 
-scenarios = [
-  {
-    "id": "s01",
-    "group": "happy-path",
-    "title": "Create invoice from approved quote",
-    "preconditions": ["Signed in as billing admin"],
-    "steps": ["Open quote #1234", "Click Create invoice"],
-    "expected": "Invoice draft opens with line items copied.",
-    "risk": "high",
-  },
-]
-Path("/tmp/qa-{slug}-scenarios.json").write_text(json.dumps(scenarios, indent=2))
-PY
+Path(f"/tmp/qa-{slug}-scenarios.json").write_text(json.dumps(scenarios, indent=2))
 ```
 
-The agent may generate body HTML directly instead of templating from JSON. JSON is optional metadata for re-generation; the toggles live in the HTML.
+Then assemble the page from the supplied assets. Keep evidence filenames in JSON, and derive each embedded media URL from the local server origin:
 
-### Safe assembly
-
-```bash
-python3 <<'PY'
+```python
 import json
 from pathlib import Path
 
+root = Path("/Users/himanshu/.codex/skills/test-qa")
 slug = "{slug}"
-scenarios = json.loads(Path(f"/tmp/qa-{slug}-scenarios.json").read_text())
-html = Path(f"/tmp/qa-{slug}-body.html").read_text()
-css = Path("styles.css").read_text()
-js = Path("renderer.js").read_text()
-tmpl = Path("template.html").read_text()
-
-safe_json = json.dumps({"scenarios": scenarios, "slug": slug})
-safe_json = safe_json.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-
-out = (
-  tmpl.replace("/* INJECT_CSS */", css)
-      .replace("/* INJECT_JS */", js)
-      .replace("<!-- INJECT_BODY -->", html)
-      .replace('{"__QA_SCENARIOS_PLACEHOLDER__":true}', safe_json)
-)
-
-Path(f"/tmp/qa-{slug}.html").write_text(out)
-PY
+meta = json.loads(Path(f"/tmp/qa-{slug}-scenarios.json").read_text())
+payload = json.dumps({"slug": slug, "scenarios": meta}).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+html = (root / "template.html").read_text()
+html = html.replace("/* INJECT_CSS */", (root / "styles.css").read_text())
+html = html.replace("/* INJECT_JS */", (root / "renderer.js").read_text())
+html = html.replace("<!-- INJECT_BODY -->", Path(f"/tmp/qa-{slug}-body.html").read_text())
+Path(f"/tmp/qa-{slug}.html").write_text(html.replace('{"__QA_SCENARIOS_PLACEHOLDER__":true}', payload))
 ```
 
-Run from this skill directory so relative paths resolve.
+Serve `/tmp` with `python3 -m http.server 8432 --bind 127.0.0.1`, then open `http://127.0.0.1:8432/qa-{slug}.html` in the in-app Browser.
 
-### Serve
+## Deep QA
 
-```bash
-cd /tmp && python3 -m http.server 8432 --bind 127.0.0.1
-```
+For deep QA, agree on the scenarios before building the report. Keep them independently runnable and group them by happy path, errors, permissions, persistence, integration, and regression.
 
-Open `http://127.0.0.1:8432/qa-{slug}.html` in the in-app browser. If 8432 is taken, try 8433, 8434.
+## Boundaries
 
-Tell the user:
-
-- each scenario expands/collapses on click
-- pass/fail/blocked radios persist in `localStorage` for that page
-- filter bar hides scenarios by status
-- notes fields persist locally
-
-## CSS and JS utilities
-
-| Class / function | Purpose |
-| --- | --- |
-| `.scenario-card`, `.scenario-hdr`, `.scenario-body` | Collapsible scenario (use `onclick="toggleScenario(this)"`) |
-| `.scenario-block` | Preconditions, steps, expected, notes sections |
-| `.pill.group` | Group badge (happy-path, regression, etc.) |
-| `.status-pill` | Pass / fail / blocked radio styling |
-| `.filter-bar`, `.filter-btn` | Status filters |
-| `.progress-strip` | Live counts |
-| `toggleScenario(hdr)` | Expand/collapse one scenario |
-| `setScenarioStatus(id, status)` | Set pass/fail/blocked/not-tested |
-| `applyFilter(status)` | Show matching scenarios |
-| `saveNotes()` | Persist textarea notes to localStorage |
-
-You may add inline styles or scripts when the PR-review canvas toolkit is not enough.
-
-## Output rules
-
-- Scenarios must be concrete: real roles, real data shapes, observable outcomes
-- Prefer 8–25 scenarios for a focused feature; split into multiple pages if larger
-- Mark high-risk scenarios in the title or with a `.pill` risk badge
-- Link PRs, tickets, or screenshots in the summary when available
-- After delivery, offer to add scenarios from failed manual runs
-
-## Out of scope
-
-- Automating browser tests (use `coder-playwright` separately)
-- Approving merges or signing off releases without user confirmation
-- Inventing flows the user has not validated in Phase 2–4
+Do not claim provider success without a normal completion. Do not approve a merge or release without user confirmation.

@@ -108,5 +108,27 @@ body {
 }
 .scenario-block textarea:focus { outline: none; border-color: var(--accent); }
 
+.scenario-card[data-keep-open="true"] .scenario-hdr { cursor: default; }
+.scenario-card[data-keep-open="true"] .scenario-body { display: block; }
+.scenario-card[data-keep-open="true"] .chev.open { transform: rotate(90deg); }
+
+.evidence-block .evidence-media {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.evidence-block video {
+  width: 100%; max-width: 100%; border-radius: 4px;
+  border: 1px solid var(--border); background: var(--bg);
+  min-height: 240px;
+}
+.evidence-block img {
+  width: 100%; max-width: 320px; border-radius: 4px;
+  border: 1px solid var(--border); background: var(--bg);
+}
+.how-tested {
+  color: var(--text); font-size: 12px; line-height: 1.6;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+  padding: 8px 10px; white-space: pre-wrap;
+}
+
 .verdict { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin-top: 28px; }
 .verdict h3 { font-size: 14px; font-weight: 600; color: var(--text-bright); margin-bottom: 8px; }

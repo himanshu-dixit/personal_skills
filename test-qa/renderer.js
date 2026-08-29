@@ -15,11 +15,32 @@ function storageKey(suffix) {
 }
 
 function toggleScenario(hdr) {
+  var card = hdr.closest('.scenario-card');
+  if (card && card.getAttribute('data-keep-open') === 'true') return;
   var body = hdr.nextElementSibling;
   var chev = hdr.querySelector('.chev');
   if (!body) return;
   body.classList.toggle('open');
   if (chev) chev.classList.toggle('open');
+}
+
+function openScenarioCard(card) {
+  if (!card) return;
+  var body = card.querySelector('.scenario-body');
+  var chev = card.querySelector('.scenario-hdr .chev');
+  if (body) body.classList.add('open');
+  if (chev) chev.classList.add('open');
+}
+
+function initEvidenceCards() {
+  document.querySelectorAll('.scenario-card').forEach(function(card) {
+    var hasVideo = card.querySelector('.evidence-block video[src]');
+    var hasEvidence = card.getAttribute('data-has-evidence') === 'true' || !!hasVideo;
+    if (!hasEvidence) return;
+    card.setAttribute('data-has-evidence', 'true');
+    card.setAttribute('data-keep-open', 'true');
+    openScenarioCard(card);
+  });
 }
 
 function getScenarioCard(id) {
@@ -110,14 +131,20 @@ function expandAll() {
 }
 
 function collapseAll() {
-  document.querySelectorAll('.scenario-body').forEach(function(b) { b.classList.remove('open'); });
-  document.querySelectorAll('.scenario-hdr .chev').forEach(function(c) { c.classList.remove('open'); });
+  document.querySelectorAll('.scenario-card').forEach(function(card) {
+    if (card.getAttribute('data-keep-open') === 'true') return;
+    var body = card.querySelector('.scenario-body');
+    var chev = card.querySelector('.scenario-hdr .chev');
+    if (body) body.classList.remove('open');
+    if (chev) chev.classList.remove('open');
+  });
 }
 
 document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('.scenario-card').forEach(function(card) {
     if (!card.getAttribute('data-status')) card.setAttribute('data-status', 'not-tested');
   });
+  initEvidenceCards();
   restoreStatuses();
   restoreNotes();
   updateProgress();
